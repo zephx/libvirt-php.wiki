@@ -1,9 +1,9 @@
-###Configurar FQDN
+Configurar FQDN
 > vi /etc/sysconfig/network
 
 > HOSTNAME=srv1.exemple
 
-###Modo Bridge para VMs
+Modo Bridge para VMs
 >
 * yum install bridge-utils
 * service NetworkManager stop
@@ -11,17 +11,18 @@
 * chkconfig network on
 * service network start
 
-###Modificando eth0
->
-vi /etc/sysconfig/network-scripts/ifcfg-eth0
+Modificando eth0
+
+> vi /etc/sysconfig/network-scripts/ifcfg-eth0
 
 > DEVICE=eth0 <br>
 > TYPE=Ethernet <br>
 > ONBOOT=yes <br>
 > NM_CONTROLLED=yes <br>
-> BRIDGE=br0 <br>
+> BRIDGE=br0
 
-###Criando br0
+Criando br0
+
 > vi /etc/sysconfig/network-scripts/ifcfg-br0
 
 > DEVICE=br0 <br>
@@ -37,24 +38,25 @@ vi /etc/sysconfig/network-scripts/ifcfg-eth0
 
 > service network restart
 
-###Instalando ferramentas
+Instalando ferramentas
+
 SELinux [HOMOLOGAÇÃO]
 
 > vi /etc/selinux/config <br>
 SELINUX=permissive <br>
 reboot
 
-###Ferramentas para Virtualização
+Ferramentas para Virtualização
 
 > yum install kvm qemu-kvm python-virtinst libvirt libvirt-python virt-manager libguestfs-tools <br>
 chkconfig libvirtd on <br>
 service libvirtd start
 
-###Ferramentas para Compilação
+Ferramentas para Compilação
 
 > yum groupinstall "Development Tools"
 
-###Configurar libvirt
+Configurar libvirt
 
 Abra e Modifique as Configurações do arquivo:
 
